@@ -38,6 +38,7 @@ export async function createMovie(form: FormData) {
   if (!movie.title || !movie.director || !movie.review) {
     redirect("/movies/new");
   }
+  await db.insert(TableMovies).values(movie);
   revalidatePath("/");
   redirect("/");
 }
